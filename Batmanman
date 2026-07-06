@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>¿Quieres Ser Mi Novia Elizabeth? 💛💖</title> 
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+  body{
+    background:linear-gradient(135deg,#ff9ac8,#ffb6e0,#ffd0ef);
+    height:100vh;width:100vw;overflow:hidden;
+    display:flex;justify-content:center;align-items:center;
+    position:relative;
+  }
+
+  h1{
+    color:#fff;
+    font-size:clamp(48px,9vw,95px);
+    text-shadow:0 0 20px rgba(255,255,255,.9);
+    margin-bottom:50px;
+    text-align:center;
+  }
+
+  .botones{
+    display:flex;justify-content:center;align-items:center;gap:80px;
+  }
+
+  .btn{
+    padding:20px 55px;border:none;border-radius:50px;min-width:180px;
+    background:#ff4fa3;color:#fff;font-size:clamp(22px,4vw,28px);
+    box-shadow:0 10px 30px rgba(0,0,0,.2);cursor:pointer;
+    transition:all .3s ease;
+  }
+  .btn:hover{transform:scale(1.08);background:#ff268d}
+
+  #mensaje{
+    display:none;
+    color:#fff;
+    font-size:clamp(55px,9vw,110px);
+    font-weight:700;
+    text-shadow:0 0 30px rgba(255,255,255,.9);
+    position:fixed;
+    top:38%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    text-align:center;
+  }
+
+  #libro{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.95);
+    z-index:9999;
+    color:#fff;
+    overflow-y:auto;
+    padding:40px 20px;
+    text-align:center;
+    font-size:clamp(18px,3.5vw,24px);
+    line-height:1.8;
+  }
+
+  .pagina{
+    max-width:800px;
+    margin:40px auto;
+    background:#fff;
+    color:#333;
+    padding:50px 40px;
+    border-radius:15px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+    font-family:Georgia,serif;
+  }
+
+  .corazon{
+    position:fixed;color:#fff;animation:flotar 5s ease-in infinite;
+    pointer-events:none;z-index:0;
+  }
+  @keyframes flotar{
+    0%{transform:translateY(0) scale(1);opacity:1}
+    100%{transform:translateY(-90vh) scale(1.7);opacity:0}
+  }
+</style>
+</head>
+<body>
+
+  <div id="contenido">
+    <h1>¿Quieres Ser Mi Novia Elizabeth? 💛💖</h1>
+    <div class="botones">
+      <button class="btn" id="si">Sí 💛</button>
+      <button class="btn" id="no">No</button>
+    </div>
+  </div>
+
+  <div id="mensaje">Sabía que dirías que sí 💛</div>
+
+  <button id="regalo" style="display:none;position:fixed;top:72%;left:50%;transform:translate(-50%,-50%);background:#ff4fa3;color:#fff;border:none;border-radius:50px;padding:25px 60px;font-size:clamp(24px,4.5vw,32px);cursor:pointer;">Regalo 💝</button>
+
+  <!-- Libro final -->
+  <div id="libro">
+    <div class="pagina">
+      <h2 style="color:#ff4fa3;margin-bottom:30px;">Para Ely 💖</h2>
+      <p>Este es otro pequeño regalo que te hago para pedirte otra vez que seas mi novia. Esto era con lo que estaba batallando la vez de la IA jajaja, pero es para que sepas lo importante que eres para mí 💛.</p>
+      <p>Eres el amor de mi vida y la mujer con la que quiero pasar todo mi tiempo. Me encanta el hecho de que hayas traído tanta alegría y amor a mi vida, que el simple hecho de verte me ponga tan feliz que por ese momento nada es importante más que el tiempo que convivo contigo.</p>
+      <p style="margin-top:40px;font-weight:bold;color:#ff4fa3;">Hoy y Para Siempre 💛</p>
+      <p style="font-size:1.4em;margin-top:30px;">Te Amo Ely 💖</p>
+    </div>
+  </div>
+
+  <script>
+    const siBtn = document.getElementById('si');
+    const noBtn = document.getElementById('no');
+    const mensaje = document.getElementById('mensaje');
+    const regalo = document.getElementById('regalo');
+    const libro = document.getElementById('libro');
+
+    function moverNo(){
+      const x = Math.random() * (window.innerWidth - 220) + 60;
+      const y = Math.random() * (window.innerHeight - 150) + 100;
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    setInterval(moverNo, 400);
+    noBtn.addEventListener('mouseenter', moverNo);
+
+    siBtn.addEventListener('click', () => {
+      document.getElementById('contenido').style.display = 'none';
+      mensaje.style.display = 'block';
+      lanzarCorazones();
+      setTimeout(() => regalo.style.display = 'block', 1700);
+    });
+
+    regalo.addEventListener('click', () => {
+      regalo.style.display = 'none';
+      libro.style.display = 'block';
+      lanzarCorazones();
+    });
+
+    function lanzarCorazones(){
+      for(let i = 0; i < 35; i++){
+        const c = document.createElement('div');
+        c.className = 'corazon';
+        c.textContent = Math.random() > 0.5 ? '💛' : '💖';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.fontSize = (22 + Math.random() * 30) + 'px';
+        c.style.animationDuration = (3.5 + Math.random() * 4) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 10000);
+      }
+    }
+  </script>
+</body>
+</html>
